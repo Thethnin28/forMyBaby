@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Birthday Gift for Thet'thae Lay ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico:wght@400&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        body {
+            background-color: #e3f2fd; 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Inter', sans-serif;
+            overflow-y: scroll;
+        }
+        
+        /* Container and Card Styling */
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+
+        /* Page Visibility Management */
+        #quizContainer { display: block; }
+        #choiceHub, #originalMessage, #photoGallery, #flowerMusic { display: none; }
+        
+        /* --- Quiz Styles --- */
+        input[type="text"] {
+            color: #4299e1; /* Text Colour: Blue (for answers) */
+        }
+        input[type="text"]:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.3);
+            outline: none;
+        }
+        input::placeholder { color: #add8e6; opacity: 1; }
+        ::-webkit-input-placeholder { color: #add8e6; }
+        :-ms-input-placeholder { color: #add8e6; }
+
+        .heart-button {
+            background-color: #ff69b4; 
+            color: white;
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            width: 100%; 
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .heart-button:hover { background-color: #e55a9b; }
+
+        /* Choice Hub Styles */
+        .choice-item-container { display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 30px; }
+        .choice-box {
+            width: 130px; height: 130px;
+            border: 3px solid #7c5c64; 
+            border-radius: 15px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            margin: 10px; cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: #7c5c64; background-color: #f7f7f7;
+        }
+        .choice-box:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(124, 92, 100, 0.5); }
+        .choice-box i { font-size: 3rem; margin-bottom: 5px; }
+        .choice-text { font-family: 'Pacifico', cursive; color: #7c5c64; margin-top: 5px; }
+        
+        /* --- Photo Gallery Styles (Ultra-Mini Grid Layout with Cake) --- */
+        .gallery-title {
+            font-family: 'Pacifico', cursive; 
+            font-size: 2.2rem; 
+            color: #7c5c64; 
+            margin-bottom: 20px; 
+            text-align: center;
+            font-weight: 400; 
+        }
+        
+        /* 🚨 ပြင်ဆင်ထားသော Photo Gallery: 5-Column Ultra-Mini Grid Layout */
+        .gallery-grid {
+            /* 5 ကော်လံဖြင့် ပိုမိုသေးငယ်သော ပုံများဖန်တီးခြင်း */
+            display: grid;
+            /* ကြီးမားသော screen များအတွက် 5 columns, အလယ်ဗဟိုမှာ နေရာယူစေရန် */
+            grid-template-columns: repeat(5, 1fr); 
+            gap: 5px; /* ခြားနားမှု အနည်းငယ် လျှော့ချရန် */
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* ဓာတ်ပုံ Frame တစ်ခုချင်းစီအတွက် CSS */
+        .gallery-frame {
+            overflow: hidden; 
+            background-color: #f7f7f7; 
+            border: 2px solid #ff69b4; /* border ကို ပိုသေးလိုက်သည် */
+            border-radius: 5px; 
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            /* ပုံတွေကို အချိုးကျစေရန် square height သတ်မှတ်ခြင်း */
+            padding-top: 100%; /* 1:1 ratio (Square frame) */
+            height: 0;
+        }
+        
+        /* Cake ပုံနှင့် စာသားများအတွက် နေရာချထားမှု */
+        .gallery-cake-section {
+            grid-column: 1 / -1; /* ကော်လံ ၅ ခုလုံး နေရာယူရန် */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 0;
+        }
+
+        .cake-image-container {
+            width: 80%; /* Cake ပုံ အကျယ် */
+            max-width: 300px;
+            border: 3px solid #7c5c64;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 10px;
+        }
+
+        .cake-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Happy Birthday စာသား Style (thet's sign font/color) */
+        .cake-message { 
+            font-family: 'Pacifico', cursive; 
+            color: #7c5c64; 
+            font-size: 1.5rem; 
+            text-align: center;
+            margin-top: 5px;
+            line-height: 1.2;
+            font-weight: 400;
+        }
+
+        /* ပုံ Frame အတွင်းရှိ ပုံများအတွက် */
+        .gallery-frame img {
+            position: absolute; 
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            transition: opacity 0.7s; 
+            opacity: 0; 
+        }
+
+        .gallery-frame:hover {
+            transform: scale(1.1); 
+            box-shadow: 0 5px 10px rgba(255, 105, 180, 0.5);
+        }
+        
+        /* Animation Styles */
+        #photoGallery .gallery-frame img.loaded { opacity: 1; }
+
+        /* Media Query for smaller screens (ဖုန်းအတွက်) */
+        @media (max-width: 550px) {
+            .gallery-grid {
+                /* ဖုန်းမှာ ၄ ကော်လံသာ ပြရန် */
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        /* --- Song Page (flowerMusic) Styles and Message Page Styles --- */
+        .custom-title {
+            font-family: 'Pacifico', cursive; font-size: 2.2rem; color: #7c5c64; margin-bottom: 20px; text-align: center; line-height: 1.1; font-weight: 400;
+        }
+        
+        /* 🚨 Song/Gift Grid Layout (Two Columns) */
+        .song-gift-grid {
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+            width: 100%; 
+            margin-top: 20px;
+        }
+
+        /* ပန်းစည်းပုံ Frame Style */
+        .bouquet-box {
+            background-color: white;
+            border: 3px solid #ff69b4; /* Pink border */
+            border-radius: 10px;
+            height: 180px; 
+            padding: 5px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; 
+        }
+
+        /* ပန်းစည်းပုံကို Box အပြည့်မြင်ရအောင် */
+        .bouquet-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            border-radius: 5px;
+        }
+
+        /* Music Player Box Styling */
+        .music-player-box {
+            background-color: #333333; 
+            border-radius: 10px;
+            height: 180px;
+            padding: 15px;
+            display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; color: white;
+        }
+        .song-title-new { font-family: 'Inter', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0px; color: white; }
+        .artist-name { font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 400; color: #cccccc; }
+        .play-area {
+            display: flex; align-items: center; justify-content: space-between; width: 100%; padding-top: 20px; cursor: pointer; 
+        }
+        .play-icon {
+            font-size: 1.8rem; color: white; cursor: pointer; background-color: black; padding: 8px; border-radius: 50%;
+        }
+        .more-icon { font-size: 1.4rem; color: white; cursor: pointer; }
+
+        /* 🚨 Return Button Styling - Brown Colour */
+        .return-button-new {
+            padding: 10px 30px; 
+            background-color: #7c5c64; /* Romantic Brown Colour */
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            transition: background-color 0.3s;
+        }
+        .return-button-new:hover { background-color: #6a4f56; }
+
+        /* Message Page Styles */
+        #originalMessage h1 { 
+            font-family: 'Pacifico', cursive; font-size: 2.2rem; color: #7c5c64; margin-bottom: 20px; 
+        }
+        #originalMessage p { font-family: 'Inter', sans-serif; color: #333; line-height: 1.6; text-align: left; }
+        .main-message { border-left: 4px solid #ff69b4; padding-left: 15px; margin: 20px 0; font-style: italic; color: #555; }
+        
+        /* Signature Style (thet) */
+        .signature { 
+            font-family: 'Pacifico', cursive; 
+            color: #7c5c64; 
+            font-size: 1.5rem;
+            margin-top: 10px; 
+            text-align: right; 
+            width: 100%;
+            display: block; 
+        }
+        
+        /* Lightbox Styles */
+        .lightbox {
+            display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); animation: fadeIn 0.5s;
+        }
+        .lightbox-content { margin: 5% auto; display: block; width: 90%; max-width: 700px; }
+        .lightbox-content img { width: 100%; height: auto; border-radius: 10px; }
+        .lightbox-close { position: absolute; top: 15px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
+        .lightbox-close:hover { color: #ff69b4; }
+        @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+        
+    </style>
+</head>
+<body>
+
+    <div id="quizContainer" class="container text-center">
+        <h2 class="text-2xl font-extrabold mb-4 text-pink-500">A Birthday Gift for Thet'thae Lay</h2>
+        <p class="text-gray-600 mb-6">Baby,You can only get the gift inside if you answer the questions correctly, love.</p>
+        <div class="space-y-4 text-left">
+            <label for="answer1" class="block text-sm font-medium text-gray-700">1. Our Anniversary Date</label>
+            <input type="text" id="answer1" placeholder="text our date" class="w-full p-2 border border-gray-300 rounded-lg">
+            <label for="answer2" class="block text-sm font-medium text-gray-700">2. Our Baby's Name</label>
+            <input type="text" id="answer2" placeholder="text name" class="w-full p-2 border border-gray-300 rounded-lg">
+        </div>
+        <p class="text-sm text-gray-500 mt-6 mb-2">These two are enough. Baby, You get the gift if you are correct!</p>
+        <button class="heart-button" onclick="checkAnswers()">
+           Baby, UNLOCK THE GIFT💞
+        </button>
+        <p id="feedback"></p>
+    </div>
+
+    <div id="choiceHub" class="container text-center">
+        <h1 class="text-xl font-extrabold mb-5 text-gray-700 font-sans">pick and click,baby</h1>
+        <div class="choice-item-container">
+            <div class="choice-box" onclick="showPage('photoGallery')">
+                <i class="fas fa-image"></i>
+                <span class="choice-text">Photos</span>
+            </div>
+            <div class="choice-box" onclick="showPage('originalMessage')">
+                <i class="fas fa-envelope-open-text"></i>
+                <span class="choice-text">Message</span>
+            </div>
+            <div class="choice-box" onclick="showPage('flowerMusic')">
+                <i class="fas fa-gifts"></i>
+                <span class="choice-text">Flower/Song</span>
+            </div>
+        </div>
+        <p class="text-xl font-bold mt-10 text-gray-700 font-sans">i hope you'll love them, baby &lt;3</p>
+    </div>
+    
+    <div id="originalMessage" class="container">
+        <h1 class="text-center font-bold">Happy Birthday, My Most Beautiful baby!</h1> 
+        <p>Happy Birthday to my most beautiful, most loved, and most caring girl. I love you so much. I hope you pass this special day of your birthday with so much happiness.
+        Since you came into my life, you were the first person to make me feel truly loved and appreciated. You have never failed to put a smile on my face every time we are together.
+        <p class="main-message">Stay with me forever; I want to share every future birthday with you. I don't even want to imagine a life where I have to live without you in this world.</p>
+        <p class="text-center font-extrabold text-pink-600 text-lg mt-8">Baby, you are the best and most precious girlfriend for me.</p>
+        <p class="text-center text-2xl font-black mt-4">Happy Birthday once again! I love you very, very, very much💞.</p>
+        
+        <span class="signature">thet</span>
+        
+        <div class="text-right mt-10">
+             <button class="return-button-new" onclick="showPage('choiceHub')">return</button>
+        </div>
+    </div>
+    
+    <div id="photoGallery" class="container">
+        <h2 class="gallery-title">Our Precious Memories & Nov 4th bd girl💞</h2>
+        
+        <div class="gallery-grid">
+            
+            <div class="gallery-frame" onclick="openLightbox('4.jpg')">
+                <img src="4.jpg" alt="Photo 1" loading="lazy">
+            </div>
+            <div class="gallery-frame" onclick="openLightbox('10.jpg')">
+                <img src="10.jpg" alt="Photo 2" loading="lazy">
+            </div>
+            <div class="gallery-frame" onclick="openLightbox('bd.jpg')">
+                <img src="bd.jpg" alt="Photo 3" loading="lazy">
+            </div>
+            <div class="gallery-frame" onclick="openLightbox('7.jpg')">
+                <img src="7.jpg" alt="Photo 4" loading="lazy">
+            </div>
+            <div class="gallery-frame" onclick="openLightbox('3.jpg')">
+                <img src="3.jpg" alt="Photo 8" loading="lazy">
+            </div>
+
+            <div class="gallery-cake-section">
+                <div class="cake-image-container">
+                    <img src="cake.jpg" alt="Birthday Cake" loading="lazy"> 
+                </div>
+                <p class="cake-message">Happy Birthday, My Baby ❤️</p>
+            </div>
+            
+            <div class="gallery-frame" onclick="openLightbox('2.jpg')">
+                <img src="2.jpg" alt="Photo 9" loading="lazy">
+            </div>
+            <div class="gallery-frame" onclick="openLightbox('8.jpg')">
+                <img src="8.jpg" alt="Photo 10" loading="lazy">
+            </div>
+            <div class="gallery-frame" onclick="openLightbox('5.jpg')">
+                <img src="5.jpg" alt="Photo 5" loading="lazy">
+            </div>
+            <div class="gallery-frame" onclick="openLightbox('t.jpg')">
+                <img src="t.jpg" alt="Photo 6" loading="lazy">
+            </div>
+            <div class="gallery-frame" onclick="openLightbox('12.jpg')">
+                <img src="12.jpg" alt="Photo 11" loading="lazy">
+            </div>
+            
+            </div>
+        <div class="text-right mt-10">
+            <button class="return-button-new" onclick="showPage('choiceHub')">return</button>
+        </div>
+    </div>
+    
+    <div id="flowerMusic" class="container">
+        <div class="flower-animation-container">
+            <p class="custom-title text-center">flower and song for my baby khoon</p>
+            
+            <div class="song-gift-grid">
+                
+                <div class="bouquet-box">
+                    <img src="6.jpg" alt="A special bouquet for my baby" />
+                </div>
+                
+                <div class="music-player-box">
+                    <p class="song-title-new">blue</p>
+                    <p class="artist-name">Yung Kai</p>
+                    <div class="play-area" onclick="togglePlay(event)"> 
+                        <i id="playIcon" class="fas fa-play play-icon"></i>
+                        <i class="fas fa-ellipsis-v more-icon"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-right mt-10" style="width: 100%;">
+                <button class="return-button-new" onclick="showPage('choiceHub')">return</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="myLightbox" class="lightbox" onclick="closeLightbox(event)">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightboxImg">
+    </div>
+
+    <audio id="actualAudio" style="display:none;" loop>
+        <source src="blue.mp3" type="audio/mpeg"> 
+        Your browser does not support the audio element.
+    </audio>
+
+
+    <script>
+        // =========================================================================================
+        // JAVASCRIPT LOGIC
+        // =========================================================================================
+        
+        // 🚨 Global Variables များ (သီချင်းကို ထိန်းချုပ်ရန်)
+        let audioPlayer; 
+        let playIcon;
+
+        // 🚨 သင့်ရဲ့ အဖြေမှန်များကို ဤနေရာတွင် ပြောင်းလဲပါ
+        const correctAnswers = {
+            q1: "2882024", 
+            q2: "blue"      
+        };
+
+        const pages = ['quizContainer', 'choiceHub', 'originalMessage', 'photoGallery', 'flowerMusic'];
+
+        // Function to show the selected page and hide others
+        function showPage(pageId) {
+            pages.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.style.display = 'none';
+                }
+            });
+            const targetElement = document.getElementById(pageId);
+            if (targetElement) {
+                targetElement.style.display = 'block';
+            }
+            window.scrollTo(0, 0);
+            
+            // Global Variables များကို အသုံးပြုပြီး icon ကို update လုပ်ပေးသည်။
+            if (pageId === 'flowerMusic' && audioPlayer && playIcon) {
+                if (!audioPlayer.paused) {
+                    playIcon.classList.remove('fa-play');
+                    playIcon.classList.add('fa-pause');
+                } else {
+                    playIcon.classList.remove('fa-pause');
+                    playIcon.classList.add('fa-play');
+                }
+            }
+            
+            // Photo Gallery ကို ဖွင့်လိုက်ရင် Animation စတင်ရန် (Mini Grid အတွက်)
+            if (pageId === 'photoGallery') {
+                // Cake Section ကို ဖယ်ပြီး frame များကိုသာ ရွေးရန်
+                const images = document.querySelectorAll('#photoGallery .gallery-frame img');
+                
+                images.forEach(img => img.classList.remove('loaded'));
+                
+                images.forEach((img, index) => {
+                    // Animation delay အနည်းငယ်ခြားပြီး ပုံတွေပေါ်လာစေရန် (Fade-in effect)
+                    setTimeout(() => {
+                        img.classList.add('loaded'); // CSS မှာ opacity 1 ဖြစ်အောင် လုပ်ပေးသည်
+                    }, 50 + index * 50); // ပုံအရေအတွက်များသောကြောင့် delay ကို 50ms သို့ လျှော့ချလိုက်သည်။
+                });
+            }
+        }
+
+        // Quiz Answer Checking
+        function checkAnswers() {
+            const rawAns1 = document.getElementById("answer1").value;
+            const ans1 = rawAns1.replace(/[.\-\/ ]/g, '').trim().toLowerCase(); 
+            const ans2 = document.getElementById("answer2").value.trim().toLowerCase();
+            const feedbackElement = document.getElementById("feedback");
+            let correctCount = 0;
+
+            if (ans1 === correctAnswers.q1) {
+                correctCount++;
+            }
+
+            if (ans2 === correctAnswers.q2) {
+                correctCount++;
+            }
+
+            const totalQuestions = Object.keys(correctAnswers).length;
+            
+            if (correctCount === totalQuestions) {
+                feedbackElement.style.color = "#28a745"; 
+                feedbackElement.innerText = " You got it right! The gift is unlocking...";
+                
+                setTimeout(() => {
+                    showPage('choiceHub'); 
+                    // Quiz ဖြေပြီးတာနဲ့ သီချင်းကို အလိုအလျောက် စဖွင့်ရန် ကြိုးစားသည်။
+                    if (audioPlayer && audioPlayer.paused) {
+                        audioPlayer.play().catch(e => console.log('Autoplay was blocked by the browser.'));
+                    }
+                }, 1000); 
+                
+            } else {
+                feedbackElement.style.color = "#dc3545"; 
+                feedbackElement.innerText = `😢 You only got ${correctCount} out of ${totalQuestions} answers correct. Try again, sweetie!`;
+            }
+        }
+        
+        // သီချင်းဖွင့်ခြင်း/ပိတ်ခြင်း Function
+        function togglePlay(event) {
+            if(event) {
+                event.preventDefault(); 
+            }
+
+            // Global variables များကို အသုံးပြုထားသည်။
+            
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+            } else {
+                audioPlayer.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+            }
+        }
+        
+        // Lightbox Gallery Functions
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('myLightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            
+            lightbox.style.display = 'block';
+            // Lightbox မှာ ပုံအကြီးပြတဲ့အခါ ပုံရဲ့မူရင်းအရွယ်အစား/အချိုးအတိုင်းပြဖို့
+            lightboxImg.style.objectFit = 'contain'; 
+            lightboxImg.src = imgSrc;
+        }
+
+        function closeLightbox(event) {
+            const lightbox = document.getElementById('myLightbox');
+            if (event.target === lightbox || event.target.className === 'lightbox-close') {
+                 lightbox.style.display = 'none';
+            }
+        }
+        
+        // Initial setup
+        document.addEventListener('DOMContentLoaded', () => {
+            // 🚨 Global Variables များကို initialization လုပ်ခြင်း
+            audioPlayer = document.getElementById('actualAudio');
+            playIcon = document.getElementById('playIcon');
+            
+            showPage('quizContainer');
+        });
+    </script>
+
+</body>
+</html>
